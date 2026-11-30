@@ -6,8 +6,8 @@ const DualImage = () => {
     const showMaskingImage = (e:React.MouseEvent<HTMLDivElement>) => {
         const rect = e.currentTarget.getBoundingClientRect()
         setMouse({
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
+            x: e.clientX - rect.top,
+            y: e.clientY - rect.top - 100
         })
         console.log(mouse)
     }
@@ -17,12 +17,13 @@ const DualImage = () => {
         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZw6kCuPRwrdAZAUi4-IokarYslKLPAa2BHvjUzrNYag&s=10"
         className="image-front"
         style={{
-          maskImage: `radial-gradient(
-        circle 120px at ${mouse.x}px ${mouse.y}px,
-        white 0%,
-        white 100%,
-        transparent 100%
-    )`
+    //       maskImage: `radial-gradient(
+    //     circle 150px at ${mouse.x}px ${mouse.y}px,
+    //     white 0%,
+    //     white 100%,
+    //     transparent 100%
+    // )`
+            maskPosition: `${mouse.x}px ${mouse.y}px`
         }}
         />
       <img

@@ -22,10 +22,16 @@
 }
 
 .image-front{
-    mask-image: radial-gradient(
+    /* mask-image: radial-gradient(
         circle 120px at 200px 150px,
         white 0%,
         white 100%,
         transparent 100%
-    );
+    ); */
+    mask-image: url("../images/image.svg");
+    mask-position: center;
+    mask-size: 200px;
+    mask-repeat: no-repeat;
+    transform: translate(0,0);
+
 }
