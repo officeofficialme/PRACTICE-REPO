@@ -1,65 +1,18 @@
-
 .planet {
-  transform: translate(50%, 50%);
   position: relative;
   width: 300px;
   height: 300px;
+  margin: 100px auto;
 }
 
+/* Base ring */
 .ring {
   position: absolute;
   width: 350px;
   height: 70px;
-  border: 5px solid;
   border-radius: 50%;
-}
 
-.planet-image {
-  border-radius: 50%;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  object-fit: cover;
-  z-index: 2;
-}
-
-
-.ring-back-1,.ring-front-1 {
-  transform: translate(-50px, -50px) rotate(20deg);
-  bottom: 10px;
-  mask: radial-gradient(
-    ellipse,
-    transparent 20%,
-    black 80%,
-  )
-}
-.ring-back-1{
-    z-index: 1;
-}
-.ring-front-1 {
-  z-index: 3;
-  clip-path: inset(50% 0 0 0)
-}
-.ring-back-2,.ring-front-2 {
-  transform: translate(-30px, -50px) rotate(0deg);
-  bottom: 10px;
-}
-.ring-back-2{
-    z-index: 1;
-}
-.ring-front-2 {
-  z-index: 3;
-  clip-path: inset(50% 0 0 0)
-}
-
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.ring {
-  background: conic-gradient(
+  /* background: conic-gradient(
     from var(--angle),
     red,
     orange,
@@ -69,16 +22,85 @@
     blue,
     magenta,
     red
-  );
+  ); */
+
+  transition: all 0.7s ease;
+  animation: rotate-gradient 4s linear infinite;
 }
 
-.ring {
-    transition: all .5s linear;
-  animation: rotate-gradient 4s linear infinite;
+/* Image */
+.planet-image {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* First ring */
+.ring-back-1,
+.ring-front-1 {
+  transform: translate(-50px, -50px) rotate(20deg);
+  bottom: 10px;
+}
+
+.ring-back-1 {
+  z-index: 1;
+}
+
+.ring-front-1 {
+  z-index: 3;
+  clip-path: inset(50% 0 0 0);
+}
+
+/* Second ring */
+.ring-back-2,
+.ring-front-2 {
+  transform: translate(-30px, -50px) rotate(0deg);
+  bottom: 10px;
+}
+
+.ring-back-2 {
+  z-index: 1;
+}
+
+.ring-front-2 {
+  z-index: 3;
+  clip-path: inset(50% 0 0 0);
+}
+
+/* Animated gradient angle */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @keyframes rotate-gradient {
   to {
     --angle: 360deg;
   }
+}
+
+/* HOVER TRANSFORMATION */
+.planet:hover .ring {
+  bottom: 0;
+
+  z-index: 1;
+  border: 3px solid;
+  clip-path: inset(0 0 0 0);
+  mask: radial-gradient(circle, transparent 68%, black 70%);
+}
+
+.planet:hover .ring-1 {
+  width: 310px;
+  height: 310px;
+  transform: translate(-5px, 5px) rotate(360deg);
+}
+
+.planet:hover .ring-2 {
+  transform: translate(-10px, 10px) rotate(360deg);
+  width: 320px;
+  height: 320px;
 }
