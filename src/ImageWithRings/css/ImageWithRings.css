@@ -70,18 +70,6 @@
   clip-path: inset(50% 0 0 0);
 }
 
-/* Animated gradient angle */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes rotate-gradient {
-  to {
-    --angle: 360deg;
-  }
-}
 
 /* HOVER TRANSFORMATION */
 .planet:hover .ring {
@@ -103,4 +91,46 @@
   transform: translate(-10px, 10px) rotate(360deg);
   width: 320px;
   height: 320px;
+}
+.planet::after {
+  content: ".";
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  font-size: 150px;
+  color: red;
+
+  transform: translate(-50%, -50%);
+
+}
+.planet::after {
+  content: ".";
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  font-size: 150px;
+  color: red;
+
+  transform: translate(-50%, -50%);
+
+}
+
+.planet:hover::after {
+    animation: orbit 4s linear .6s infinite;
+}
+
+@keyframes orbit {
+    from {
+      z-index: 99;
+      transform: translate(-50%, -50%) rotate(0deg) translateY(-212px);
+    }
+    
+    to {
+      z-index: 99;
+    transform: translate(-50%, -50%) rotate(360deg) translateY(-212px);
+  }
 }
