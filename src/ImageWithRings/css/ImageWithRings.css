@@ -1,0 +1,84 @@
+
+.planet {
+  transform: translate(50%, 50%);
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.ring {
+  position: absolute;
+  width: 350px;
+  height: 70px;
+  border: 5px solid;
+  border-radius: 50%;
+}
+
+.planet-image {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  object-fit: cover;
+  z-index: 2;
+}
+
+
+.ring-back-1,.ring-front-1 {
+  transform: translate(-50px, -50px) rotate(20deg);
+  bottom: 10px;
+  mask: radial-gradient(
+    ellipse,
+    transparent 20%,
+    black 80%,
+  )
+}
+.ring-back-1{
+    z-index: 1;
+}
+.ring-front-1 {
+  z-index: 3;
+  clip-path: inset(50% 0 0 0)
+}
+.ring-back-2,.ring-front-2 {
+  transform: translate(-30px, -50px) rotate(0deg);
+  bottom: 10px;
+}
+.ring-back-2{
+    z-index: 1;
+}
+.ring-front-2 {
+  z-index: 3;
+  clip-path: inset(50% 0 0 0)
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ring {
+  background: conic-gradient(
+    from var(--angle),
+    red,
+    orange,
+    yellow,
+    lime,
+    cyan,
+    blue,
+    magenta,
+    red
+  );
+}
+
+.ring {
+    transition: all .5s linear;
+  animation: rotate-gradient 4s linear infinite;
+}
+
+@keyframes rotate-gradient {
+  to {
+    --angle: 360deg;
+  }
+}

@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+
+nav {
+  z-index: 99;
+}
+
+.section {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 200vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section:nth-child(odd) {
+  background: #111;
+}
+
+.section:nth-child(even) {
+  background: #222;
+}
+
+.box-left,
+.box-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  border: 5px solid rgb(72, 72, 156);
+  height: 100dvh;
+  background: cyan;
+  border-radius: 5px;
+}
+
+.box-left {
+  left: 0;
+  animation: open-left linear forwards;
+  animation-range: 3% 9%;
+  animation-timeline: scroll(root);
+}
+.box-right {
+  right: 0;
+  animation: open-right linear forwards;
+  animation-range: 3% 9%;
+  animation-timeline: scroll(root);
+}
+@keyframes open-left {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes open-right {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
